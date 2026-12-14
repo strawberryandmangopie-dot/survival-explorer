@@ -12,6 +12,7 @@ const screens = [
 let mode = "practice";
 let state;
 let quizStage = "pre";
+let completedPreAssessment = null;
 let soundEnabled = false;
 let audioContext = null;
 let audioNodes = [];
@@ -2365,8 +2366,20 @@ function enterJourney() {
 }
 
 function startGame() {
-  state = newState(mode);
-  resolveAssessment("pre", "skipped");
+  const waitingForMode = state.assessments.pre.status === "completed" &&
+    state.world.navigationHistory.length === 0;
+  if (waitingForMode) {
+    state.mode = mode;
+  } else {
+    state = newState(mode);
+    if (completedPreAssessment) {
+      state.assessments.pre = structuredClone(completedPreAssessment);
+      logEvent("pre_assessment_reused", {status: "completed", score: completedPreAssessment.score,
+        assessmentResolvedAt: completedPreAssessment.resolvedAt});
+    } else {
+      resolveAssessment("pre", "skipped");
+    }
+  }
   enterJourney();
 }
 
@@ -2422,8 +2435,15 @@ function resolveAssessment(stage, status, responses = []) {
 }
 
 function advanceFromAssessment() {
-  if (quizStage === "pre") enterJourney();
-  else finishGame();
+  if (quizStage !== "pre") {
+    finishGame();
+    return;
+  }
+  if (state.assessments.pre.status === "completed") {
+    completedPreAssessment = structuredClone(state.assessments.pre);
+  }
+  showWelcome();
+  $("startBtn").focus({preventScroll:true});
 }
 
 function skipQuiz() {
@@ -2759,10 +2779,14 @@ async function toggleSound() {
   );
 }
 
-function home() {
-  state = newState();
+function showWelcome() {
   showScreen("welcome");
   if (soundEnabled) playSceneSound("afternoon");
+}
+
+function home() {
+  state = newState();
+  showWelcome();
 }
 
 function init() {
@@ -2815,7 +2839,10 @@ function init() {
     startGame();
   });
   $("researchBtn").addEventListener("click", () => {
-    document.querySelector('.mode[data-mode="practice"]').click();
+    if (completedPreAssessment) {
+      $("startBtn").focus({preventScroll:true});
+      return;
+    }
     state = newState(mode);
     state.standardized = true;
     showQuiz("pre");
