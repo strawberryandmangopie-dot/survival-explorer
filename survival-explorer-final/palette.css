@@ -1,0 +1,219 @@
+/* Shared colors are loaded after the older layout styles. Priority declarations
+   here own foreground/background pairs where those sheets use ID selectors. */
+:root {
+  color-scheme: light;
+  --cream: #F8F5EB;
+  --sage: #E4ECDF;
+  --natural-green: #A8B99C;
+  --forest: #315B45;
+  --gold: #E9C780;
+  --panel: var(--cream);
+  --card: var(--sage);
+  --text: #203C30;
+  --text-secondary: #405649;
+  --accent: var(--forest);
+  --primary-fill: var(--forest);
+  --primary-hover: #284D3A;
+  --primary-active: #203E30;
+  --button-text: var(--cream);
+  --border: var(--natural-green);
+  --edge: #607B67;
+  --card-hover: #DCE7D8;
+  --card-active: #D3E0CE;
+  --correct: #315B45;
+  --incorrect: #873C34;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+/* The landscape already marks the low-light chapter. Restrict its palette to
+   the gameplay screen so the assessment and report remain light afterward. */
+:root:has(body[data-screen="game"] #scenePhoto[data-landscape="night"]) {
+  color-scheme: dark;
+  --panel: #172E25;
+  --card: #254236;
+  --text: #F8F3E7;
+  --text-secondary: #C8D5C9;
+  --accent: var(--gold);
+  --primary-fill: var(--gold);
+  --primary-hover: #F7D99A;
+  --primary-active: #D9B46C;
+  --button-text: #172E25;
+  --border: #527061;
+  --edge: #8BA797;
+  --card-hover: #304D40;
+  --card-active: #354A36;
+  --correct: #B6E2C0;
+  --incorrect: #FFBDB0;
+}
+body, body[data-screen="game"] {
+  --trail-font: var(--font);
+  --trail-glass: var(--panel);
+  --trail-control: var(--card);
+  --trail-cream: var(--text);
+  --trail-muted: var(--text-secondary);
+  --trail-gold: var(--accent);
+  --trail-border: var(--border);
+  background-color: var(--panel);
+  color: var(--text);
+}
+body.high-contrast {
+  --edge: var(--text-secondary);
+  --trail-border: var(--edge);
+}
+body :is(.topbar, #welcome, #game, #evaluation, #ending, dialog, footer) {
+  font-family: var(--font);
+  color: var(--text);
+}
+body :is(h1,h2,h3,h4,legend,.brand strong,.mode strong,.assessment-score,.stat-value,.decision-outcome,.progress-label) {
+  color: var(--text) !important;
+  font-family: var(--font) !important;
+}
+body :is(p, label, dd, dt, li, small, .small-note, .mini-label, .tag, .brand small, .hero-caption, .ending-section summary, .journey-chapter, .decision-expand, #selectionStatus, #reportSession, .clue-body strong, .feedback-action, #feedbackTakeaway) {
+  color: var(--text-secondary) !important;
+}
+body :is(.mini-label, .tag, .decision-mark, .lesson-number, #evidenceFeedback, .jacket-status, .feedback-action, .practical-takeaway, .journal-entries h4) {
+  color: var(--accent) !important;
+}
+body :is(.tag, .mini-label) { background-color: transparent !important; }
+body :is(.topbar, .homepage-panel, .report-card, .ending-panel, dialog, .decision-panel, .feedback, .chapter-transition, .inventory-panel, .clue-panel, .journal-entries, #detailedReport, .report-detail-body, footer),
+#game :is(.hud,.scene-bottom,.game-tools,.exploration-bar,.look-navigation,.quick-equipment,.gear-status) {
+  background-color: var(--panel) !important;
+  border-color: var(--border);
+}
+body :is(.topbar, .homepage-panel, .report-card, .ending-panel, dialog) { background-image: none; }
+body #welcome .homepage-panel { background-color: rgb(248 245 235 / 92%) !important; }
+body[data-screen="ending"] {
+  background-color: var(--panel);
+  background-image: linear-gradient(rgb(248 245 235 / 92%), rgb(228 236 223 / 86%)),
+    url("assets/ending-night-landscape.svg");
+}
+body #welcome .mode-icon { background-color: var(--gold); }
+#game .evidence-board-heading .evidence-plan { background: var(--card); color: var(--text) !important; }
+#game .evidence-cards { scrollbar-color: var(--edge) var(--card); }
+#game .meter { background: var(--card-active); }
+#game .meter > div { background: var(--accent) !important; }
+#ending .ending-meter, #ending .ending-progress::before { background: var(--edge); }
+#ending .ending-meter-fill { background: var(--accent); }
+#ending .ending-meter-fill.low { background: var(--incorrect); }
+body :is(.mode, .quiz-card, .inventory-item, .evidence-card, .lesson-card, .interaction-stat, .assessment-card, .performance-card, .transfer-review, .journey-decision, .ending-resource, .progress-check, .status-pill, .hint-text, .impact, #itemDetail, textarea, .tooltip) {
+  background-color: var(--card) !important;
+  border-color: var(--border);
+  color: var(--text) !important;
+}
+body :is(.top-btn,.secondary,.world-tool,.close-btn,.hint-btn,.look-navigation button,.choices button) {
+  background-color: var(--card) !important;
+  border-color: var(--edge) !important;
+  color: var(--text) !important;
+  font-family: var(--font) !important;
+}
+body :is(button.primary,.decide-tool) {
+  background-color: var(--primary-fill) !important;
+  border-color: var(--primary-fill) !important;
+  color: var(--button-text) !important;
+}
+body :is(a,.link-btn) { color: var(--accent) !important; }
+body :is(.link-btn,a):hover { color: var(--text) !important; }
+body :is(button:not(.link-btn):not(.hotspot):not(.primary):not(.decide-tool):not(:disabled):not([aria-disabled="true"])):hover {
+  background-color: var(--card-hover) !important;
+  border-color: var(--edge) !important;
+}
+body :is(button.primary,.decide-tool):not(:disabled):hover { background-color: var(--primary-hover) !important; }
+body :is(button.primary,.decide-tool):not(:disabled):active { background-color: var(--primary-active) !important; }
+body button:not(.primary):not(.decide-tool):not(.hotspot):not(.link-btn):not(:disabled):active { background-color: var(--card-active) !important; }
+body :is(button:disabled, button[aria-disabled="true"]) {
+  opacity: 1 !important;
+  color: var(--text-secondary) !important;
+  cursor: default;
+}
+body :is(.primary,.decide-tool):disabled { background-color: var(--card) !important; border-color: var(--border) !important; }
+body :is(.mode,.choices button,.evidence-card,.inventory-item) { border: 1px solid var(--edge); }
+body :is(.mode.selected,.choices button.chosen,.evidence-card[aria-pressed="true"],.inventory-item.selected,.inventory-item[aria-pressed="true"],.gear-active) {
+  background-color: var(--card-active) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 0 0 1px var(--accent) !important;
+}
+body :is(.mode.selected,.choices button.chosen,.evidence-card[aria-pressed="true"]):hover { border-color: var(--accent) !important; }
+#game #choices button::before { border-color: var(--edge); }
+#game #choices button.chosen::before { background: var(--accent); border-color: var(--accent); }
+body :is(.mode,.evidence-card,#transferChoices button) { position: relative; }
+body :is(.mode.selected,.evidence-card[aria-pressed="true"],#transferChoices button.chosen)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+body :is(input[type="radio"],input[type="checkbox"]) { accent-color: var(--accent); }
+body :is(.quiz-card label,.quiz-card legend) { color: var(--text) !important; }
+.quiz-card label { border-radius: 5px; }
+.quiz-card label:has(input:checked) { background: var(--card-active); box-shadow: inset 3px 0 var(--accent); }
+body :is(button,a,input,textarea,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--panel);
+}
+body textarea { border: 1px solid var(--edge); }
+body textarea::placeholder { color: var(--text-secondary); opacity: 1; }
+body :is(.error,.risky .decision-mark,.riskier .decision-mark,.status-risk) { color: var(--incorrect) !important; }
+body :is(.status-safe,.safer .decision-mark,.progress-check) { color: var(--correct) !important; }
+body :is(.feedback,.journey-decision) { border-inline-start-color: var(--correct) !important; }
+body :is(.feedback.risky,.journey-decision.riskier) { border-inline-start-color: var(--incorrect) !important; }
+body :is(.feedback-action,.gear-active small,#evidenceFeedback) { color: var(--accent) !important; }
+#game #choices button { overflow-wrap: anywhere; }
+#game .transition-progress li { background: var(--card); }
+#game .transition-progress li span { color: var(--text); background: var(--card); }
+#game .transition-progress li.complete span { color: var(--button-text); background: var(--accent); }
+#ending #detailedReport summary, #ending .journey-summary { color: var(--text) !important; }
+#ending #detailedReport :is(.status-safe,.status-risk) { background: var(--card); }
+#ending #compactLessons { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#ending #compactLessons .lesson-card { min-width: 0; }
+#ending .ending-panel { overflow-wrap: anywhere; }
+body footer { color: var(--text-secondary) !important; }
+dialog { max-width: calc(100% - 28px); }
+dialog .trail-sketch span { background-color: var(--panel); color: var(--text); }
+
+#game #feedbackPanel {
+  display: flex;
+  flex-direction: column;
+  top: calc(var(--hud-bottom, 147px) + 12px);
+  bottom: var(--trail-gutter);
+  right: var(--trail-gutter);
+  left: auto;
+  width: min(460px, calc(100% - 2 * var(--trail-gutter)));
+  height: fit-content;
+  max-height: calc(100dvh - var(--hud-bottom, 147px) - 12px - var(--trail-gutter));
+  padding: 0;
+  overflow: hidden;
+  transform: none;
+  border-color: var(--border);
+}
+#game .outcome-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 15px 16px 8px; }
+#game .outcome-body:focus-visible { outline-offset: -3px; }
+#game .outcome-body h3 { margin: 0 0 6px; }
+#game .outcome-body p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+#game .outcome-section { margin-top: 9px; }
+#game .outcome-section h4 { margin: 0 0 3px; font-size: 13px; }
+#game .outcome-actions { padding: 8px 16px 12px; border-top: 1px solid var(--border); }
+#game .outcome-actions #nextBtn { margin: 0; }
+#game #impactText { display: grid; gap: 7px; padding: 9px 10px; border: 1px solid var(--border); }
+#game .impact-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 8px; font-size: 12px; }
+#game .impact-values { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+#game .impact-meter { grid-column: 1 / -1; width: 100%; height: 5px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: var(--panel); color: var(--accent); }
+#game .impact-meter::-webkit-progress-bar { background: var(--panel); }
+#game .impact-meter::-webkit-progress-value { background: var(--accent); }
+#game .impact-meter::-moz-progress-bar { background: var(--accent); }
+@media (max-width: 700px) {
+  #ending #compactLessons { grid-template-columns: 1fr; }
+  #game #feedbackPanel { left: var(--trail-gutter); width: auto; }
+}
+@media (max-height: 360px) {
+  #game #feedbackPanel { overflow-y: auto; }
+  #game .outcome-body { overflow: visible; flex: none; }
+}
+@media (max-width: 380px) {
+  #game .hud-label { gap: 3px; font-size: 10px; }
+  #game .hud-label strong { font-size: 11px; }
+}

@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Set content to your published HTTPS PeerSurvey URL to enable the feedback link. -->
+  <meta name="learning-feedback-survey" content="">
+  <title>Survival Explorer | Lost Before Dark</title>
+  <link rel="preload" as="image" href="assets/yosemite-valley-river-waterfall.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refinements.css?v=pages-refinement">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="world.css?v=learning-reflection">
+</head>
+<body data-screen="welcome">
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span>🏔️</span>
+      <div>
+        <strong>Survival Explorer</strong>
+        <small>AN INTERACTIVE LEARNING ADVENTURE</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="soundBtn" class="top-btn">🔇 Sound Off</button>
+      <button id="settingsBtn" class="top-btn" aria-label="Open settings">⚙ Settings</button><button id="homeBtn" class="top-btn">⌂ Home</button>
+    </div>
+  </header>
+
+  <section id="welcome" class="screen">
+    <div class="homepage-panel">
+    <div class="welcome-hero photo afternoon">
+      <div class="hero-content">
+        <span class="tag">YOSEMITE NATIONAL PARK</span>
+        <h1>Lost Before Dark</h1>
+        <p>Explore. Decide. Survive.</p>
+        <span class="hero-caption">Your decisions shape your story.</span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <h2 class="mini-label">CHOOSE YOUR APPROACH</h2>
+      <p>
+        Three chapters. One uncertain trail. Learn to make a plan.
+      </p>
+
+      <div class="mode-grid">
+        <button class="mode selected" data-mode="practice">
+          <span class="mode-icon">🧭</span>
+          <strong>Practice Mode</strong>
+          <small>Hints available. Learn through exploration.</small>
+        </button>
+        <button class="mode" data-mode="survival">
+          <span class="mode-icon">🔥</span>
+          <strong>Survival Mode</strong>
+          <small>No hints. Every choice has consequences.</small>
+        </button>
+      </div>
+
+      <button id="startBtn" class="primary large">
+        Begin Adventure →
+      </button>
+      <button id="howBtn" class="link-btn">How to Play ↗</button>
+
+      <p class="assessment-intro">Peer testing: pre-test → Yosemite Practice → post-test → Coastal Trail → results.</p>
+      <button id="researchBtn" class="link-btn" aria-describedby="peerTestingNote">
+        Start Assessment Session →
+      </button>
+      <p id="peerTestingNote" class="small-note">Results stay on this device unless you choose to share them.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+
+    <div class="hud">
+      <div class="hud-item">
+        <div class="hud-label">
+          Energy <strong id="energyText">100</strong>
+        </div>
+        <div class="meter">
+          <div id="energyBar"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">
+          Daylight <strong id="daylightText">90 min</strong>
+        </div>
+        <div class="meter">
+          <div id="daylightBar"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">
+          Warmth <strong id="warmthText">100</strong>
+        </div>
+        <div class="meter">
+          <div id="warmthBar"></div>
+        </div>
+      </div>
+      <span id="sceneTime" class="hud-light-phase"></span>
+      <small id="jacketStatus" class="jacket-status" hidden>Jacket equipped</small>
+      <small id="survivalNotice" class="survival-notice" role="status" hidden></small>
+    </div>
+
+    <div id="scenePhoto" class="scene-photo" data-landscape="afternoon">
+      <div class="scene-light" aria-hidden="true"></div>
+      <div class="scene-edge" aria-hidden="true"></div>
+      <div id="flashlightBeam" class="flashlight-beam" aria-hidden="true" hidden></div>
+      <div id="lookViewport" class="look-viewport">
+        <div class="look-world">
+          <div class="scene-landscape" aria-hidden="true">
+            <div class="landscape-frame afternoon"></div>
+            <div id="worldLandscape" class="landscape-frame world-landscape" hidden></div>
+            <div id="nightFlashlightDetail" class="landscape-frame" aria-hidden="true"></div>
+            <div id="priorWorldLandscape" class="landscape-frame prior-world-landscape" aria-hidden="true" hidden></div>
+            <div class="landscape-frame sunset"></div>
+            <div class="landscape-frame night"></div>
+          </div>
+          <div id="hotspots" class="hotspots"></div>
+        </div>
+      </div>
+
+      <div class="scene-bottom">
+        <span id="sceneTag" class="tag"></span>
+        <h2 id="sceneTitle"></h2>
+        <p id="sceneStory" hidden></p>
+        <div class="scene-location-tools">
+          <button id="storyBtn" class="link-btn mobile-story-toggle">Read the situation</button>
+          <details id="worldMap" hidden>
+            <summary>Trail Map</summary>
+            <div class="world-map-panel">
+              <div id="worldMapCanvas" class="world-map-canvas" role="group" aria-label="Connected exploration locations"></div>
+              <p class="world-map-legend"><span class="map-current">Current</span><span class="map-visited">Visited</span><span class="map-route">Open route</span><span class="map-frontier">Unexplored</span></p>
+              <p class="world-map-note">Fictional exploration map inspired by Yosemite.</p>
+            </div>
+          </details>
+        </div>
+        <p id="worldLocationName" class="world-location-name" aria-live="polite" tabindex="-1" hidden></p>
+        <small id="worldConditions" class="world-conditions" hidden></small>
+        <div id="worldMovement" class="world-movement" role="group" aria-label="Travel between locations" hidden>
+          <button id="worldBackBtn" type="button" aria-keyshortcuts="S ArrowDown" title="Move back (S or Down)">↓ Back</button>
+          <button id="worldForwardBtn" type="button" aria-keyshortcuts="W ArrowUp" title="Move forward (W or Up)">↑ Forward</button>
+        </div>
+        <details id="currentMission">
+          <summary>Current Mission</summary>
+          <p id="missionGoal"></p>
+          <ul id="missionProgress"></ul>
+          <button id="reviewMissionBtn" type="button" class="link-btn">Review mission brief</button>
+        </details>
+      </div>
+    </div>
+
+    <div id="gameDock" class="game-dock">
+      <div class="look-navigation" role="group" aria-label="Look around the scene">
+        <button id="lookLeftBtn" type="button" aria-label="Look left" aria-keyshortcuts="A ArrowLeft" title="Look left (A or Left)" aria-controls="lookViewport">‹</button>
+        <span id="viewOrientation" class="view-orientation" role="img" aria-label="View direction: ahead" title="Relative view direction" hidden>
+          <span class="view-dial" aria-hidden="true">↑</span><span id="viewDirection" aria-hidden="true">Ahead</span>
+        </span>
+        <button id="lookRightBtn" type="button" aria-label="Look right" aria-keyshortcuts="D ArrowRight" title="Look right (D or Right)" aria-controls="lookViewport">›</button>
+      </div>
+      <div class="exploration-bar">
+        <div class="exploration-counts" role="status">
+          <span id="exploreProgress">Explore the scene</span>
+          <span id="observationProgress" hidden></span>
+        </div>
+        <button id="showCluesBtn" class="link-btn">Highlight clues</button>
+        <details id="evidenceJournal">
+          <summary aria-label="Evidence Journal">Journal</summary>
+          <div id="journalEntries" class="journal-entries" role="region" aria-label="Discovered clues and field observations" tabindex="0"></div>
+        </details>
+      </div>
+      <div class="gear-dock">
+        <p id="exploreGearStatus" class="gear-status" role="status" hidden></p>
+        <div id="quickEquipment" class="quick-equipment" role="group" aria-label="Quick-access equipment" hidden></div>
+        <p id="gearUnavailable" class="gear-status" hidden>Backpack unavailable</p>
+      </div>
+      <nav class="game-tools" aria-label="Adventure actions">
+        <button id="quickHintBtn" class="world-tool hint-world">Hint</button>
+        <button id="backpackBtn" class="world-tool">Backpack</button>
+        <button id="decideBtn" class="world-tool decide-tool">Make a plan <span aria-hidden="true">→</span></button>
+      </nav>
+    </div>
+
+    <div id="cluePanel" class="clue-panel" role="region" aria-labelledby="clueTitle" hidden>
+      <div class="clue-visual">
+        <div class="clue-icon" id="clueIcon" aria-hidden="true"></div>
+        <button id="clueViewBtn" class="secondary" type="button" aria-pressed="false" hidden>Zoom in</button>
+      </div>
+      <div class="clue-body">
+        <span id="clueContext" class="clue-context" hidden></span>
+        <strong id="clueTitle"></strong>
+        <p id="clueText"></p>
+        <ul id="clueReadings" class="clue-readings" aria-label="Simulated conditions at inspection" hidden></ul>
+      </div>
+      <button id="closeClueBtn" class="close-btn" aria-label="Close clue">×</button>
+    </div>
+
+    <div id="inventoryPanel" class="inventory-panel" role="region" aria-label="Interactive backpack" hidden>
+      <button id="closeInventoryBtn" class="close-btn" aria-label="Close backpack">×</button><h3>Your Backpack</h3>
+      <p id="backpackInstructions"></p>
+      <p id="inventoryCount" class="small-note" role="status" hidden></p>
+      <ol id="backpackPrioritySlots" class="priority-slots" aria-label="Quick-access priorities" hidden></ol>
+      <div id="inventoryItems" class="inventory-items"></div>
+      <div id="itemDetail" role="status">Inspect an object to understand its uses and limitations.</div>
+      <div id="itemInspectionVisual" class="item-inspection-visual" hidden></div>
+      <div id="compassControls" class="compass-controls" role="group" aria-label="Adjust simulated view heading" hidden>
+        <button id="compassLeftBtn" class="secondary" type="button">Turn left</button>
+        <button id="compassRightBtn" class="secondary" type="button">Turn right</button>
+      </div>
+      <button id="useEquipmentBtn" class="primary" hidden></button>
+      <button id="prepareBtn" type="button" class="secondary" hidden>Add to Quick Access</button>
+      <p id="backpackGearStatus" class="small-note gear-status" role="status" hidden></p>
+    </div>
+
+    <section id="explorationNudge" class="decision-panel" aria-labelledby="nudgeTitle" hidden>
+      <h3 id="nudgeTitle" tabindex="-1">A moment to look around?</h3>
+      <p id="nudgeMessage"></p>
+      <div class="decision-confirm">
+        <button id="continueExploringBtn" class="secondary">Continue Exploring</button>
+        <button id="planAnywayBtn" class="primary">Make a Plan Anyway</button>
+      </div>
+    </section>
+    <div hidden id="decisionPanel" class="decision-panel" role="region" aria-label="Make a Plan">
+      <button id="closeDecisionBtn" class="close-btn" aria-label="Return to exploration">×</button><div class="section-heading">
+        <div>
+          <span id="decisionChapter" class="mini-label"></span>
+          <h3 id="decisionTitle"></h3>
+        </div>
+        <button id="hintBtn" class="hint-btn">💡 Hint</button>
+      </div>
+      <div class="decision-content">
+      <p id="hintText" class="hint-text" hidden></p>
+      <p id="decisionSituation" class="decision-situation"></p>
+      <p id="decisionLearningFocus" class="decision-learning-focus"></p>
+      <div id="choices" class="choices" role="group" aria-label="Choose your plan"></div>
+      <section id="preparationTask" aria-labelledby="preparationTitle" hidden>
+        <h4 id="preparationTitle">Choose Your Equipment</h4>
+        <p class="plan-evidence-guide">Prepare up to two items for quick access. You can also leave both slots empty.</p>
+        <ul id="preparationConditions" class="preparation-status" aria-label="Current conditions"></ul>
+        <ol id="planPrioritySlots" class="priority-slots" aria-label="Quick-access priorities"></ol>
+        <div id="preparationEquipment" class="preparation-equipment" role="group" aria-label="Equipment available for quick access"></div>
+      </section>
+      <div id="nightPlanTask" hidden>
+        <div class="night-situation">
+          <p id="nightPlanPlace" class="night-plan-place"></p>
+          <ul id="nightPlanConditions" class="night-status" aria-label="Current conditions"></ul>
+          <details id="nightPackDetails" class="night-gear">
+            <summary id="nightPlanEquipment">Equipment</summary>
+            <ul id="nightGearDetails"></ul>
+          </details>
+        </div>
+        <div id="nightPlanOptions" class="night-plan-options"></div>
+      </div>
+      <section id="planEvidence" class="plan-evidence" aria-labelledby="reasoningPrompt">
+        <h4 id="reasoningPrompt">What Influenced Your Decision?</h4>
+        <p class="plan-evidence-guide">Choose one or two factors, or select Instinct or unsure to continue without evidence.</p>
+        <div id="evidenceCards" class="evidence-cards" role="group" aria-label="Supporting evidence" aria-describedby="evidenceStatus"></div>
+      </section>
+      </div>
+      <div class="decision-confirm plan-actions">
+        <div class="plan-progress"><p id="planStatus" role="status"></p><p id="evidenceStatus" role="status"></p></div>
+        <div class="evidence-actions">
+          <button id="planBackpackBtn" type="button" class="secondary" hidden>Open Backpack</button>
+          <div class="plan-commit">
+            <p id="planRequirement" role="status"></p>
+            <button id="submitReasoningBtn" type="button" class="primary" aria-describedby="planRequirement" disabled>Commit to Plan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="feedbackPanel" class="feedback" aria-labelledby="feedbackTitle" hidden>
+      <div id="feedbackBody" class="outcome-body" role="region" aria-labelledby="feedbackTitle" tabindex="0">
+        <header class="outcome-entry">
+          <p id="feedbackChapter" class="outcome-kicker"></p>
+          <h3 id="feedbackTitle"></h3>
+          <p id="feedbackAction" class="feedback-action"></p>
+          <p id="feedbackText"></p>
+        </header>
+        <section class="outcome-resources" aria-label="Resources after your decision">
+          <div id="impactText" class="impact" role="group" aria-label="Current resources and changes"></div>
+          <p id="impactTime" class="impact-time"></p>
+          <details id="impactDetails" class="outcome-conditions" hidden>
+            <summary>Conditions and equipment</summary>
+            <ul id="impactContext" class="impact-context"></ul>
+          </details>
+        </section>
+        <section class="outcome-section" aria-labelledby="outcomeWhy">
+          <h4 id="outcomeWhy">Why it mattered</h4>
+          <p id="whyText"></p>
+        </section>
+        <section class="outcome-section" aria-labelledby="outcomeEvidence">
+          <h4 id="outcomeEvidence">Supporting evidence</h4>
+          <p id="evidenceFeedback" class="evidence-feedback"></p>
+          <p id="reasoningFeedback" class="reasoning-feedback"></p>
+        </section>
+        <section class="outcome-takeaway" aria-labelledby="outcomeTakeaway">
+          <h4 id="outcomeTakeaway">Key takeaway</h4>
+          <p id="feedbackTakeaway"></p>
+        </section>
+        <p id="practiceRetryResult" class="feedback-support" role="status" hidden></p>
+      </div>
+      <div class="outcome-actions">
+        <button id="retryPlanBtn" class="secondary" type="button" hidden>Practice Again</button>
+        <button id="nextBtn" class="primary" type="button">Continue Journey →</button>
+      </div>
+    </section>
+
+    <section id="chapterTransition" class="chapter-transition" aria-labelledby="transitionTitle" hidden>
+      <span class="mini-label">CHAPTER COMPLETE</span>
+      <h2 id="transitionTitle" tabindex="-1"></h2>
+      <p id="transitionSummary"></p>
+      <ol id="transitionProgress" class="transition-progress" aria-label="Adventure progress"></ol>
+      <p id="transitionNext" class="transition-next"></p>
+      <button id="transitionNextBtn" class="primary">Continue to Next Chapter →</button>
+    </section>
+
+    <div class="footer-note">
+      Observe → Decide → Experience → Learn
+    </div>
+  </section>
+
+  <section id="ending" class="screen" hidden>
+    <div class="ending-top-status"><ol id="endingProgress" class="ending-progress" aria-label="Chapter completion"></ol></div>
+    <div class="ending-panel">
+      <section id="adventureSummary" class="ending-section" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle" class="visually-hidden">Adventure Complete</h2>
+        <div id="endingHero" class="ending-hero photo dawn"><div class="hero-content">
+          <span class="tag">ADVENTURE COMPLETE</span><h1 id="endingTitle"></h1><p id="endingDescription"></p>
+        </div></div>
+        <div id="endingStatus" class="ending-status" aria-label="Final simulated resources"></div>
+        <h3 class="expedition-section-title">Your Yosemite route</h3>
+        <ol id="journeyRoute" class="journey-route" aria-label="Route taken by chapter"></ol>
+        <div class="expedition-recap-notes">
+          <section class="expedition-card"><h3>Equipment in use</h3><ul id="journeyEquipment"></ul></section>
+          <section class="expedition-card"><h3>Reflect on your journey</h3><p id="journeyReflection"></p></section>
+        </div>
+        <div class="expedition-next"><button id="continuePostBtn" type="button" class="primary" hidden>Continue to Post-test →</button></div>
+      </section>
+
+      <section id="transfer" class="ending-transfer ending-section" aria-labelledby="endingTransferTitle">
+        <h2 id="endingTransferTitle">Foggy Coastal Trail</h2>
+        <p>About 2–3 minutes. You are on a bluff trail above a narrow beach. Patchy fog obscures parts of the coast. There are about two hours of daylight.</p>
+        <div id="coastalActivity">
+          <section class="coastal-field" aria-labelledby="coastalFieldTitle">
+            <h3 id="coastalFieldTitle" tabindex="-1">Explore the bluff</h3>
+            <div class="coastal-exploration">
+              <img class="coastal-scene" src="assets/coastal-trail-photo.jpg" alt="A hillside trail overlooking a foggy ocean coastline">
+              <div id="coastalHotspots" aria-label="Inspect the coastline"></div>
+            </div>
+            <p id="coastalObservation" class="coastal-inspection" role="status">Select a marker to inspect the scene.</p>
+            <button id="coastalBackpackToggle" class="secondary" type="button" aria-controls="coastalBackpack" aria-expanded="false">Open Backpack</button>
+            <div id="coastalBackpack" hidden>
+              <div id="coastalInventory" class="inventory-items" aria-label="Inspect coastal equipment"></div>
+              <p id="coastalItemDetail" class="coastal-inspection" role="status">Select an item to inspect it.</p>
+            </div>
+          </section>
+          <form id="transferReasoning" class="transfer-reasoning" aria-label="Coastal assessment">
+            <fieldset class="quiz-card"><legend>Risk identification <small>Choose 2</small></legend><div id="coastalRisks" class="coastal-options"></div></fieldset>
+            <fieldset class="quiz-card"><legend>Decision-making <small>Choose 1</small></legend><div id="transferChoices" class="coastal-options"></div></fieldset>
+            <fieldset class="quiz-card">
+              <legend>Supporting evidence <small>Choose 2</small></legend>
+              <div id="transferReasons" class="coastal-options"></div>
+              <button id="coastalExploreBtn" type="button" class="link-btn">Return to coastal exploration</button>
+            </fieldset>
+            <fieldset class="quiz-card"><legend>Equipment selection <small>Choose 2</small></legend><div id="coastalGearChoices" class="coastal-options"></div></fieldset>
+            <div class="coastal-submit-bar">
+              <p id="coastalProgress" role="status"></p>
+              <button id="transferSubmitBtn" class="primary" disabled>Submit Coastal Assessment</button>
+            </div>
+          </form>
+        </div>
+        <button id="finishBtn" class="link-btn">Skip optional challenge</button>
+      </section>
+
+      <section id="coastalDebrief" class="ending-section" aria-labelledby="coastalDebriefTitle" hidden>
+        <p class="mini-label">FIELD DEBRIEF</p>
+        <h2 id="coastalDebriefTitle" tabindex="-1">Coastal Trail Debrief</h2>
+        <div id="transferResult"></div>
+        <button id="viewLearningReportBtn" class="primary" type="button">View My Learning Report →</button>
+      </section>
+
+      <section id="learningReportSection" class="ending-section" aria-labelledby="reportTitle">
+        <h2 id="reportTitle" tabindex="-1">Learning Report</h2>
+        <div id="reportOverview"></div>
+        <p id="reportSession"></p>
+        <p class="small-note">Survival resources are simulation values. Energy and warmth use a 0–100 scale, and daylight is shown in simulated minutes. Knowledge, reported reasoning, in-game application, and transfer are measured separately.</p>
+      </section>
+
+      <details id="decisionReview" class="ending-section" hidden>
+        <summary>Review Yosemite Decisions and Evidence</summary>
+        <div id="learningReview"></div>
+      </details>
+
+      <details id="assessmentAnswerReview" class="ending-section" hidden>
+        <summary>Review Assessment Answers</summary>
+        <div id="assessmentAnswerItems"></div>
+      </details>
+
+      <section id="feedbackSurveySection" class="ending-section learning-survey" aria-labelledby="feedbackSurveyTitle" hidden>
+        <h2 id="feedbackSurveyTitle">Help Improve Survival Explorer</h2>
+        <p>If you have any suggestions about the gameplay, exploration experience, or learning activities, I would love to hear your feedback.</p>
+        <a id="feedbackSurveyLink" class="secondary" rel="noopener noreferrer" target="_blank">Give Feedback</a>
+      </section>
+
+      <section id="endingFinish" class="ending-section" aria-labelledby="finishTitle">
+        <h2 id="finishTitle">Your Learning Data</h2>
+        <p>Results stay in this session until you download a file. Nothing is automatically submitted to the project developer. Sharing is voluntary. If you choose to share an export, use your approved private testing channel.</p>
+        <div class="learning-downloads">
+          <button id="exportBtn" class="primary">Export Learning Results</button>
+          <button id="exportCsvBtn" class="secondary">Download Chapter Summary CSV</button>
+        </div>
+
+      </section>
+      <nav id="learningNavigation" class="ending-section end-actions" aria-label="Learning report navigation" hidden>
+        <button id="reviewAnswersBtn" class="secondary" type="button">Review Assessment Answers</button>
+        <button id="restartBtn" class="secondary" type="button">Practice Again</button>
+        <button id="survivalReplayBtn" class="secondary" type="button" hidden>Try Survival Mode</button>
+        <button id="endingHomeBtn" class="secondary" type="button">Return Home</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="evaluation" class="screen" hidden>
+    <div class="report-card">
+      <span class="mini-label">LEARNING ASSESSMENT</span>
+      <h2 id="quizTitle" tabindex="-1"></h2>
+      <p id="quizIntro"></p>
+      <div id="quizQuestions"></div>
+      <p id="quizError" class="error" role="alert"></p>
+      <button id="quizSubmitBtn" class="primary">
+        Submit →
+      </button>
+      <button id="quizExitBtn" class="secondary">
+        Skip Assessment
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    Survival Explorer · CS6460 Educational Technology
+    <p>
+      Educational simulation. Resource values are illustrative,
+      not real-world survival predictions.
+    </p>
+  </footer>
+</div>
+
+<dialog id="missionBrief" aria-labelledby="missionTitle" aria-describedby="missionSituation missionChallenge">
+  <span id="missionKicker" class="mini-label"></span>
+  <h2 id="missionTitle"></h2>
+  <p id="missionSituation"></p>
+  <p id="missionChallenge"></p>
+  <p id="missionObjective"></p>
+  <ol id="missionInstructions"></ol>
+  <p id="missionPractice" hidden></p>
+  <form method="dialog"><button id="beginMissionBtn" class="primary" autofocus>Begin Chapter</button></form>
+</dialog>
+<dialog id="howDialog"><button class="close-btn" data-close aria-label="Close instructions">×</button><span class="mini-label">FIELD GUIDE</span><h2>Observe. Think. Act.</h2>      <div class="rules">
+        <strong>HOW TO PLAY</strong>
+        <p>
+          1. Click glowing markers to explore the scene.<br>
+          2. Gather clues before deciding what to do.<br>
+          3. Your decisions cannot be undone.<br>
+          4. Manage energy, daylight, warmth, and equipment. Committed plans advance time; looking around, travel, and menus do not.<br>
+          5. Apply what you learned in a new challenge.
+        </p>
+      </div>
+
+<p>Practice offers hints; Survival asks you to reason independently. Decisions are final for this journey. Prepare up to two items for quick access. The rest stay in your backpack.</p><p>Learning goals: risk assessment, resource prioritization, and adaptive decision-making.</p></dialog>
+<dialog id="settingsDialog"><button class="close-btn" data-close aria-label="Close settings">×</button><h2>Trail settings</h2><label><input id="reduceMotion" type="checkbox"> Reduce motion</label><label><input id="highContrast" type="checkbox"> Increase interface contrast</label><p>Use Tab and Enter to explore objects. Escape closes a dialog.</p><p id="assetStatus" role="status">Landscape photographs are bundled locally.</p><p>Photographs are locally bundled under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> and <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>. Illustrations and environmental audio are original code-based artwork and sound. The sunlit woodland is illustrative; Yosemite photos are identified in the credits.</p><div id="photoCredits"></div><p>CS6460 educational simulation; resource values are illustrative.</p></dialog>
+<dialog id="newAttemptDialog" aria-labelledby="newAttemptTitle">
+  <h2 id="newAttemptTitle">Start a new journey?</h2>
+  <p>A new journey replaces this session, including your assessment answers. Download your results first if you want to keep them.</p>
+  <button id="confirmNewAttemptBtn" type="button" class="primary">Start New Journey</button>
+  <button data-close type="button" class="secondary" autofocus>Keep Current Results</button>
+</dialog>
+<dialog id="homeDialog"><h2>Leave this journey?</h2><p>Returning home clears the current session, including assessment answers. Export your data first if you want to keep it.</p><button id="confirmHomeBtn" class="primary">Leave journey</button><button data-close class="secondary">Keep exploring</button></dialog>
+<dialog id="equipmentMap" aria-labelledby="equipmentMapTitle">
+  <button id="closeEquipmentMapBtn" class="close-btn" aria-label="Close trail map">×</button>
+  <h2 id="equipmentMapTitle">Paper Trail Map</h2>
+  <p id="equipmentMapNote" class="paper-map-note">Fictional trail sketch. Compare landmarks you can verify. Your position is uncertain.</p>
+  <div class="paper-map-tools" role="group" aria-label="Map zoom">
+    <button id="mapZoomOut" type="button" class="secondary" aria-label="Zoom map out">−</button>
+    <span id="mapZoomLevel" role="status">100%</span>
+    <button id="mapZoomIn" type="button" class="secondary" aria-label="Zoom map in">+</button>
+  </div>
+  <details id="paperMapLandmarks" class="paper-map-landmarks">
+    <summary>Routes and landmarks</summary>
+    <label for="mapLandmarkSelect">Landmark</label>
+    <select id="mapLandmarkSelect"></select>
+    <p id="mapLandmarkDescription" role="status"></p>
+  </details>
+  <div id="paperMapViewport" class="paper-map-viewport" tabindex="0" role="region" aria-label="Scrollable paper trail map">
+    <svg id="paperMapDrawing" viewBox="0 0 420 410" role="img" aria-label="Fictional terrain map with streams, elevation labels, trails, and dotted chapter links. The player position is not shown."></svg>
+  </div>
+  <p class="paper-map-key">Dashed: trails · Dotted: chapter links · Blue: stream · Heights and scale are illustrative.</p>
+</dialog>
+<dialog id="storyDialog"><button data-close class="close-btn" aria-label="Close situation">×</button><h2 id="storyDialogTitle"></h2><p id="storyDialogText"></p></dialog><script src="world.js?v=pages-refinement"></script>
+<script src="survival.js?v=expedition-polish"></script>
+<script src="learning.js?v=pages-refinement"></script>
+<script src="night-plan.js?v=pages-refinement"></script>
+<script src="coastal.js?v=pages-refinement"></script>
+<script src="script.js?v=learning-reflection"></script>
+</body>
+</html>

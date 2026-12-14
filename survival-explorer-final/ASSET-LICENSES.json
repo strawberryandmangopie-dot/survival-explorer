@@ -1,0 +1,171 @@
+{
+  "assets": [
+    {
+      "name": "yosemite-welcome.jpg",
+      "url": "assets/yosemite-welcome.jpg",
+      "source": "https://www.pexels.com/photo/yosemite-tunnel-view-19374168/",
+      "author": "Soly Moses",
+      "license": "https://www.pexels.com/license/",
+      "downloadUrl": "https://images.pexels.com/photos/19374168/pexels-photo-19374168.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    {
+      "name": "yosemite-valley.jpg",
+      "url": "assets/yosemite-valley.jpg",
+      "source": "https://unsplash.com/photos/7vyTATsnkrk",
+      "author": "Spencer Plouzek",
+      "license": "https://unsplash.com/license",
+      "downloadUrl": "https://images.unsplash.com/photo-1755128368298-198903712688?auto=format&fit=crop&w=2200&q=90"
+    },
+    {
+      "name": "sunlit-trail.jpg",
+      "url": "assets/sunlit-trail.jpg",
+      "source": "https://unsplash.com/photos/ATgYB4Vo_xk",
+      "author": "Volodymyr Grytsiuk",
+      "license": "https://unsplash.com/license",
+      "downloadUrl": "https://images.unsplash.com/photo-1758201680237-6a0937b1ec59?auto=format&fit=crop&w=2200&q=90"
+    },
+    {
+      "name": "yosemite-golden.jpg",
+      "url": "assets/yosemite-golden.jpg",
+      "source": "https://unsplash.com/photos/pIyanw6rSiQ",
+      "author": "Christian Vasile",
+      "license": "https://unsplash.com/license",
+      "downloadUrl": "https://images.unsplash.com/photo-1522416442209-b6838360ba0a?auto=format&fit=crop&w=2200&q=90"
+    },
+    {
+      "name": "yosemite-sunset.jpg",
+      "url": "assets/yosemite-sunset.jpg",
+      "source": "https://unsplash.com/photos/W39_ydNElDc",
+      "author": "Max Fomin",
+      "license": "https://unsplash.com/license",
+      "downloadUrl": "https://images.unsplash.com/photo-1692296505770-2dd9c8af331a?auto=format&fit=crop&w=2400&q=90"
+    },
+    {
+      "name": "yosemite-night.jpg",
+      "url": "assets/yosemite-night.jpg",
+      "source": "https://unsplash.com/photos/mA6ZjlOmnZw",
+      "author": "Sam Goodgame",
+      "license": "https://unsplash.com/license",
+      "downloadUrl": "https://images.unsplash.com/photo-1526776421092-e9f040410d89?auto=format&fit=crop&w=2400&q=90"
+    },
+    {
+      "name": "photo-1536579031226-1444346d8c23.jpg",
+      "url": "assets/photo-1536579031226-1444346d8c23.jpg",
+      "source": "https://unsplash.com/photos/t8tzs7SYooE",
+      "author": "Kevin Bosc",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "name": "yosemite-moonrise.jpg",
+      "url": "assets/yosemite-moonrise.jpg",
+      "downloadUrl": "https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=2400&q=90",
+      "source": "https://unsplash.com/photos/O0R5XZfKUGQ",
+      "author": "Casey Horner",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "name": "yosemite-valley-river-waterfall.jpg",
+      "url": "assets/yosemite-valley-river-waterfall.jpg",
+      "source": "https://www.pexels.com/photo/yosemite-national-park-california-united-states-27400420/",
+      "author": "Stéphane Christiaens",
+      "license": "https://www.pexels.com/license/",
+      "usage": "Homepage background only"
+    },
+    {
+      "name": "chapter2-resting-point.jpg",
+      "url": "assets/chapter2-resting-point.jpg",
+      "source": "https://www.pexels.com/photo/rock-boulders-on-mountain-with-trees-1841778/",
+      "author": "Daniel Lee",
+      "license": "https://www.pexels.com/license/",
+      "changes": "Resized for gameplay"
+    },
+    {
+      "name": "chapter2-rocky-viewpoint.jpg",
+      "url": "assets/chapter2-rocky-viewpoint.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Yosemite_from_Glacier_Point.jpg",
+      "author": "Paulvoge",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized for gameplay. This image remains under CC BY-SA 4.0."
+    },
+    {
+      "name": "chapter2-terrain-inspection.jpg",
+      "url": "assets/chapter2-terrain-inspection.jpg",
+      "source": "https://unsplash.com/photos/hMykbKJc2A0",
+      "author": "gibblesmash asdf",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay"
+    },
+    {
+      "name": "chapter3-wooded-footpath.jpg",
+      "url": "assets/chapter3-wooded-footpath.jpg",
+      "source": "https://unsplash.com/photos/sequoia-tree-trunks-in-forest-pAiKevWDuhQ",
+      "author": "Annie Spratt",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay"
+    },
+    {
+      "name": "chapter3-forest-clearing.jpg",
+      "url": "assets/chapter3-forest-clearing.jpg",
+      "source": "https://www.pexels.com/photo/stunning-view-of-lyell-canyon-in-yosemite-41029434/",
+      "author": "William Croucher",
+      "license": "https://www.pexels.com/license/",
+      "changes": "Resized for gameplay"
+    },
+    {
+      "name": "chapter1-forest-junction.jpg",
+      "url": "assets/chapter1-forest-junction.jpg",
+      "source": "https://unsplash.com/photos/sunlit-forest-path-with-tall-pine-trees--eoMrEraLvo",
+      "author": "Reinis Brūzītis",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay. Illustrative woodland."
+    },
+    {
+      "name": "chapter1-deep-forest.jpg",
+      "url": "assets/chapter1-deep-forest.jpg",
+      "source": "https://unsplash.com/photos/sunlit-dirt-path-in-pine-forest-bQqBuKhyOMI",
+      "author": "Robert Mertl",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay. Illustrative woodland."
+    },
+    {
+      "name": "chapter1-granite-ridge.jpg",
+      "url": "assets/chapter1-granite-ridge.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sentinel_Dome_side_Yosemite_CA_2023-07-16_09-54-49_1.jpg",
+      "author": "G. Edward Johnson",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Uses the resized Commons rendition."
+    },
+    {
+      "name": "chapter2-granite-footpath.jpg",
+      "url": "assets/chapter2-granite-footpath.jpg",
+      "source": "https://unsplash.com/photos/hMykbKJc2A0",
+      "author": "gibblesmash asdf",
+      "license": "https://unsplash.com/license",
+      "changes": "Cropped and resized for gameplay."
+    },
+    {
+      "name": "chapter3-evening-trail.jpg",
+      "url": "assets/chapter3-evening-trail.jpg",
+      "source": "https://unsplash.com/photos/a-sunlit-path-winds-through-a-dense-pine-forest-nowjx1WRIuM",
+      "author": "Reinis Brūzītis",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay. Illustrative woodland."
+    },
+    {
+      "name": "coastal-trail-photo.jpg",
+      "url": "assets/coastal-trail-photo.jpg",
+      "source": "https://unsplash.com/photos/misty-coastal-cliffs-overlooking-the-ocean-waves-AoNkf6YKYXs",
+      "author": "Ars M",
+      "license": "https://unsplash.com/license",
+      "changes": "Resized for gameplay. Illustrative coastal setting."
+    }
+  ],
+  "illustrations": "Original inline SVG artwork authored for this project.",
+  "audio": "Original Web Audio synthesis: wind, leaves, bird chirps, insects, and instrumental chords; no third-party samples.",
+  "locationNote": "Welcome, sunset, night, and fog photographs are identified as Yosemite on the source pages. The sunlit-trail image is an illustrative woodland, not a verified Yosemite location. Unused existing image files have been preserved.",
+  "endingBackdrop": {
+    "file": "assets/ending-night-landscape.svg",
+    "source": "Original vector artwork authored for Survival Explorer",
+    "description": "Night sky, stars, layered mountain silhouettes, and evergreen trees. No stock photography or screenshot used as a page element."
+  }
+}
